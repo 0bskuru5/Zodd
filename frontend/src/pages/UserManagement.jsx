@@ -16,9 +16,10 @@ export const UserManagement = () => {
     setLoading(true);
     try {
       const { data } = await adminApi.getUsers({ search });
-      setUsers(data.users || []);
+      setUsers(Array.isArray(data) ? data : (data.users || []));
     } catch (err) {
       setError('Failed to load users');
+      console.error(err);
     } finally {
       setLoading(false);
     }
@@ -98,7 +99,10 @@ export const UserManagement = () => {
                 <td>{user.scan_count || 0}</td>
                 <td className="actions">
                   <button onClick={() => setShowResetModal(user.id)}>Reset Password</button>
-                  <button onClick={() => handleToggleStatus(user.id, user.status !== 'active')}>
+                  <button 
+                    onClick={() => handleToggleStatus(user.id, user.status !== 'active')}
+                    className={user.status === 'active' ? 'deactivate' : 'activate'}
+                  >
                     {user.status === 'active' ? 'Deactivate' : 'Activate'}
                   </button>
                   <button onClick={() => setShowDeleteModal(user.id)} className="btn-danger">Delete</button>

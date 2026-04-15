@@ -46,10 +46,10 @@ const App = () => {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
 
-                {/* Protected routes - any authenticated user */}
+                {/* Protected routes */}
                 <Route element={<ProtectedRoute />}>
                   <Route element={<Layout />}>
-                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route index path="/dashboard" element={<Dashboard />} />
                     <Route path="/scans/new" element={<NewScan />} />
                     <Route path="/scans" element={<ScanHistory />} />
                     <Route path="/scans/:id" element={<ScanDetail />} />
@@ -60,20 +60,9 @@ const App = () => {
                     <Route path="/history" element={<ScanHistory />} />
                     <Route path="/reports" element={<Reports />} />
                     <Route path="/profile" element={<Profile />} />
-                  </Route>
-                </Route>
-
-                {/* Super Admin only routes */}
-                <Route element={<ProtectedRoute />}>
-                  <Route element={<Layout />}>
-                    <Route element={<AdminRoute />}>
-                      <Route path="/users" element={<UserManagement />} />
-                      <Route
-                        path="/users/pending"
-                        element={<PendingApprovals />}
-                      />
-                      <Route path="/settings" element={<Settings />} />
-                    </Route>
+                    <Route path="/users" element={<UserManagement />} />
+                    <Route path="/users/pending" element={<PendingApprovals />} />
+                    <Route path="/settings" element={<Settings />} />
                   </Route>
                 </Route>
 

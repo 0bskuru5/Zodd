@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { setAuth, clearAuth } from '../services/api';
+import { setAuth, clearAuth, authApi } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -9,15 +9,20 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // On mount, check if we have auth data (could be from session storage for page refresh)
-    // In production, this would come from httpOnly cookie validation
     setLoading(false);
   }, []);
 
-  const login = (userData, authToken) => {
-    setUser(userData);
+  const login = async (userData, authToken) => {
     setToken(authToken);
     setAuth(authToken, userData.role, logout);
+    
+    try {
+      const { data } = await authApi.me();
+      setUser({ ...data, role: userData.role });
+    } catch (err) {
+      setUser({ role: userData.role, full_name: 'User' });
+    }
+    return true;
   };
 
   const logout = () => {

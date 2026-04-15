@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { authApi, adminApi, clearAuth } from "../services/api";
@@ -48,7 +48,6 @@ export const Layout = ({ children }) => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
-  const roleBadgeClass =
     user?.role === "super_admin" ? "role-super_admin" : "role-tester";
 
   return (
@@ -66,12 +65,9 @@ export const Layout = ({ children }) => {
           role="navigation"
           aria-label="Sidebar navigation"
         >
-          <NavLink to="/dashboard">{t("dashboard")}</NavLink>
-
-          {!isSuperAdmin && <NavLink to="/scans/new">{t("newScan")}</NavLink>}
-
           {isSuperAdmin ? (
             <>
+              <NavLink to="/dashboard">{t("dashboard")}</NavLink>
               <NavLink to="/users">{t("userManagement")}</NavLink>
               <NavLink to="/users/pending">
                 {t("pendingApprovals")}
@@ -84,8 +80,10 @@ export const Layout = ({ children }) => {
             </>
           ) : (
             <>
+              <NavLink to="/dashboard">{t("dashboard")}</NavLink>
+              <NavLink to="/scans/new">{t("newScan")}</NavLink>
               <NavLink to="/history">{t("myScans")}</NavLink>
-              <NavLink to="/profile">{t("profile")}</NavLink>
+              <NavLink to="/reports">Reports</NavLink>
             </>
           )}
         </nav>
@@ -116,12 +114,19 @@ export const Layout = ({ children }) => {
           <div className="topbar-controls">
             <LanguageToggle />
             <ThemeToggle />
+            <button 
+              onClick={() => navigate('/profile')} 
+              className="profile-btn"
+              title="Profile"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </button>
           </div>
           <div className="topbar-user">
             <span>{user?.full_name}</span>
-            <span className={`role-badge ${roleBadgeClass}`}>
-              {user?.role === "super_admin" ? "Admin" : "Tester"}
-            </span>
           </div>
           <button
             onClick={handleLogout}
@@ -132,7 +137,7 @@ export const Layout = ({ children }) => {
           </button>
         </header>
         <main className="page-content" role="main">
-          {children}
+          <Outlet />
         </main>
       </div>
     </div>

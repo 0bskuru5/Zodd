@@ -107,13 +107,18 @@ export const Register = () => {
               </svg>
               <span>Wait for admin approval before logging in</span>
             </div>
-            <Link to="/" className="btn-auth-modern">
-              {t('backToHome')}
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </Link>
+            <div className="pending-actions">
+              <Link to="/" className="btn-auth-modern">
+                {t('backToHome')}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="19" y1="12" x2="5" y2="12"/>
+                  <polyline points="12 19 5 12 12 5"/>
+                </svg>
+              </Link>
+              <Link to="/login" className="auth-link-modern" style={{ marginTop: '1rem', display: 'block' }}>
+                Go to Login
+              </Link>
+            </div>
           </div>
         </div>
       </div>

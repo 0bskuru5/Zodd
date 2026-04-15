@@ -9,12 +9,6 @@ export const Reports = () => {
   const { user, isSuperAdmin, isTester } = useAuth();
   const [reportType, setReportType] = useState('vulnerabilities');
   const [exporting, setExporting] = useState(false);
-
-  useEffect(() => {
-    if (isSuperAdmin) {
-      navigate('/dashboard');
-    }
-  }, [isSuperAdmin, navigate]);
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
 

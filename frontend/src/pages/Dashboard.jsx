@@ -42,10 +42,12 @@ export const Dashboard = () => {
       try {
         const scansRes = await scansApi.list({ limit: 20 });
         setRecentScans(scansRes.data.scans || []);
-        setStats(
-          scansRes.data.stats || { total: 0, critical: 0, high: 0, medium: 0 },
-        );
-
+        setStats(scansRes.data.stats || { total: 0, critical: 0, high: 0, medium: 0 });
+      } catch (err) {
+        console.log('Scans API not available');
+      }
+      
+      try {
         const userRes = await adminApi.getProfile();
         if (userRes.data) {
           setTemplates(userRes.data.templates || []);
@@ -53,21 +55,21 @@ export const Dashboard = () => {
           setScheduledScans(userRes.data.scheduled_scans || []);
         }
       } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
+        console.log('Profile API not available');
       }
+      
+      setLoading(false);
     };
     fetchData();
   }, []);
 
   useEffect(() => {
-    if (!isSuperAdmin && user?.role !== "tester") {
+    if (user && !isSuperAdmin && user.role !== "tester") {
       navigate("/login");
     }
   }, [user, isSuperAdmin, navigate]);
 
-  if (loading) {
+  if (!user || loading) {
     return (
       <div className="page-loading">
         <Skeleton type="title" />
