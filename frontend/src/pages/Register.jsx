@@ -21,6 +21,7 @@ export const Register = () => {
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -42,13 +43,15 @@ export const Register = () => {
 
     setLoading(true);
     try {
-      await authApi.register({
+      const response = await authApi.register({
         full_name: form.full_name,
         email: form.email,
         company: form.company,
         password: form.password,
+        confirm_password: form.confirm_password,
       });
       setSuccess(true);
+      setSuccessMessage(response.data?.message || "Registration submitted successfully.");
     } catch (err) {
       setError(err.response?.data?.detail || "Registration failed");
     } finally {
@@ -94,6 +97,15 @@ export const Register = () => {
                 </svg>
               </div>
               <h2>{t('registrationSuccess')}</h2>
+              <p className="pending-message">{successMessage || t('registrationPendingMessage') || "Your registration is pending approval. You will be able to login once an administrator approves your account."}</p>
+            </div>
+            <div className="pending-info-modern">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Wait for admin approval before logging in</span>
             </div>
             <Link to="/" className="btn-auth-modern">
               {t('backToHome')}

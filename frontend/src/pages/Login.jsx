@@ -23,7 +23,7 @@ export const Login = () => {
 
     try {
       const { data } = await authApi.login({ email, password });
-      login(data.user, data.token);
+      login({ role: data.role }, data.access_token);
       navigate("/dashboard");
     } catch (err) {
       const status = err.response?.status;
@@ -33,9 +33,13 @@ export const Login = () => {
         setError(
           "Your account is pending approval. You will be able to log in once an admin approves your request.",
         );
-      } else if (status === 403 && detail === "Account suspended") {
+      } else if (status === 403 && detail?.includes("deactivated")) {
         setError(
           "Your account has been deactivated. Contact your administrator.",
+        );
+      } else if (status === 403 && detail?.includes("rejected")) {
+        setError(
+          "Your account registration was rejected. Contact your administrator for more information.",
         );
       } else {
         setError("Invalid email or password");
