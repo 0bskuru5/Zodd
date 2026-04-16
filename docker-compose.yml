@@ -127,19 +127,19 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # frontend:  # uncomment when React app is ready
-  #   build:
-  #     context: ./frontend
-  #     dockerfile: Dockerfile
-  #   ports:
-  #     - "80:80"
-  #   networks:
-  #     - zodd-network
-  #   depends_on:
-  #     - backend
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "wget -qO- http://localhost/ || exit 1"]
-  #     interval: 30s
-  #     timeout: 10s
-  #     retries: 3
-  #   restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    networks:
+      - zodd-network
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
