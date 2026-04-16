@@ -2,10 +2,12 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies for security tools (trivy, semgrep, etc.)
+# Install system dependencies + Trivy
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     git \
+    wget \
+    && curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .

@@ -13,8 +13,12 @@ class ScanStatus(str, enum.Enum):
 
 
 class TargetType(str, enum.Enum):
-    url = "url"
-    file = "file"
+    web_url    = "web_url"     # Live web app / API — ZAP
+    github_url = "github_url"  # GitHub repo — Semgrep, Trivy, npm audit, hadolint
+    apk        = "apk"         # Android APK — MobSF
+    ipa        = "ipa"         # iOS IPA — MobSF
+    docker_image = "docker_image"  # Docker image name — Trivy, Docker Bench
+    zip        = "zip"         # Generic archive — Semgrep, Trivy
 
 
 class Scan(Base):
